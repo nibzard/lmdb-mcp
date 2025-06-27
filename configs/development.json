@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "lmdb": {
+      "command": "python",
+      "args": ["-m", "lmdb_mcp"],
+      "env": {
+        "LMDB_PATH": "./dev.db",
+        "LMDB_MAP_SIZE": "5368709120",
+        "LMDB_TRANSPORT": "stdio",
+        "LMDB_TOOL_PREFIX": "mcp__lmdb__"
+      }
+    }
+  }
+}

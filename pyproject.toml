@@ -1,0 +1,110 @@
+[project]
+name = "lmdb-mcp"
+version = "0.1.0"
+description = "LMDB-based Model Context Protocol (MCP) server for persistent key-value storage"
+authors = [{name = "APEX Team", email = "wave@nibzard.com"}]
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Database",
+    "Topic :: Software Development :: Libraries",
+]
+keywords = ["lmdb", "mcp", "model-context-protocol", "key-value", "database"]
+
+dependencies = [
+    "lmdb>=1.4.0",
+    "mcp>=1.0.0",
+    "nest-asyncio>=1.5.0", # For event loop compatibility
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.1.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+    "mypy>=1.7.0",
+    "pre-commit>=3.5.0",
+]
+
+docs = [
+    "mkdocs>=1.5.0",
+    "mkdocs-material>=9.0.0",
+    "mkdocstrings[python]>=0.24.0",
+]
+
+[project.scripts]
+lmdb-mcp = "lmdb_mcp.__main__:main"
+
+[project.entry-points."lmdb_mcp.plugins"]
+memory_patterns = "lmdb_mcp.plugins.memory:MemoryPatternsPlugin"
+
+[project.urls]
+Homepage = "https://github.com/nibzard/lmdb-mcp"
+Documentation = "https://lmdb-mcp.readthedocs.io"
+Repository = "https://github.com/nibzard/lmdb-mcp"
+Issues = "https://github.com/nibzard/lmdb-mcp/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lmdb_mcp"]
+
+[tool.hatch.build]
+include = [
+    "src/lmdb_mcp/**/*.py",
+]
+
+[tool.black]
+line-length = 88
+target-version = ['py310']
+
+[tool.ruff]
+target-version = "py310"
+line-length = 88
+select = [
+    "E",  # pycodestyle errors
+    "W",  # pycodestyle warnings
+    "F",  # pyflakes
+    "I",  # isort
+    "B",  # flake8-bugbear
+    "C4", # flake8-comprehensions
+    "UP", # pyupgrade
+]
+ignore = [
+    "E501", # line too long (handled by black)
+    "B008", # do not perform function calls in argument defaults
+    "B905", # zip() without an explicit strict= parameter
+]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = [
+    "--strict-markers",
+    "--tb=short",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4.1",
+    "pytest-asyncio>=1.0.0",
+]

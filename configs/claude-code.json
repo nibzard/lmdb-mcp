@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "lmdb": {
+      "command": "lmdb-mcp",
+      "env": {
+        "LMDB_PATH": "./data.db",
+        "LMDB_MAP_SIZE": "1073741824"
+      }
+    }
+  }
+}
